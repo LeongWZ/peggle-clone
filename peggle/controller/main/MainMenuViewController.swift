@@ -12,12 +12,14 @@ class MainMenuViewController: UIViewController {
             target: self,
             action: #selector(showPrivacyPolicy)
         )
+        darkModeSwitch.registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (toggle: UISwitch, _) in
+            toggle.isOn = toggle.traitCollection.userInterfaceStyle == .dark
+        }
     }
 
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        darkModeSwitch.isOn = ThemeManager.getInstance()
-            .hasTheme(DarkTheme.getInstance())
+    override func viewIsAppearing(_ animated: Bool) {
+        super.viewIsAppearing(animated)
+        darkModeSwitch.isOn = darkModeSwitch.traitCollection.userInterfaceStyle == .dark
     }
 
     @IBAction private func onDarkModeSwitchChanged(_ sender: UISwitch) {

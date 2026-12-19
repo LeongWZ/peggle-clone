@@ -2,6 +2,34 @@ import XCTest
 
 final class ReleaseSmokeTests: XCTestCase {
     @MainActor
+    func testDarkModeSwitchReflectsCurrentAppearance() {
+        continueAfterFailure = false
+        let device = XCUIDevice.shared
+        let originalAppearance = device.appearance
+        defer { device.appearance = originalAppearance }
+        device.appearance = .dark
+
+        let app = XCUIApplication()
+        app.terminate()
+        app.launch()
+        let darkModeSwitch = app.switches.firstMatch
+        XCTAssertTrue(darkModeSwitch.waitForExistence(timeout: 10))
+        let switchIsOn = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"),
+                                                    object: darkModeSwitch)
+        XCTAssertEqual(XCTWaiter.wait(for: [switchIsOn], timeout: 5), .completed)
+
+        device.appearance = .light
+        let switchIsOff = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '0'"),
+                                                     object: darkModeSwitch)
+        XCTAssertEqual(XCTWaiter.wait(for: [switchIsOff], timeout: 5), .completed)
+
+        darkModeSwitch.tap()
+        XCTAssertEqual(darkModeSwitch.value as? String, "1")
+        darkModeSwitch.tap()
+        XCTAssertEqual(darkModeSwitch.value as? String, "0")
+    }
+
+    @MainActor
     func testPlayAndSaveLevels() {
         continueAfterFailure = false
         let app = XCUIApplication()
