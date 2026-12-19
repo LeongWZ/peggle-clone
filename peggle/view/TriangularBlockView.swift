@@ -149,11 +149,11 @@ class TriangularBlockView: UIView {
 
         newXCartesian = max(newXCartesian, triangularBlock.width / 2)
         newXCartesian = min(newXCartesian,
-                            (superview?.frame.width ?? CGFloat(CGFLOAT_MAX)) - triangularBlock.width / 2)
+                            (superview?.bounds.width ?? CGFloat(CGFLOAT_MAX)) - triangularBlock.width / 2)
 
         newYCartesian = max(newYCartesian, triangularBlock.height / 2)
         newYCartesian = min(newYCartesian,
-                            (superview?.frame.height ?? CGFloat(CGFLOAT_MAX)) - triangularBlock.height / 2)
+                            (superview?.bounds.height ?? CGFloat(CGFLOAT_MAX)) - triangularBlock.height / 2)
 
         return CGPoint(x: newXCartesian, y: newYCartesian)
     }

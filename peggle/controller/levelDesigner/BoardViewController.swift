@@ -9,7 +9,9 @@ class BoardViewController: UIViewController {
                                                 pointPegs: [], powerUpPegs: [], triangularBlocks: [])
     }
 
-    @IBOutlet private var boardView: UIView!
+    private let boardView = BoardViewport()
+
+    var defaultBoardSize: CGSize { boardView.boardSize(for: view.bounds.size) }
 
     required init?(coder: NSCoder) {
         super.init(coder: coder)
@@ -21,7 +23,10 @@ class BoardViewController: UIViewController {
     }
 
     @IBAction private func onTapGesture(_ sender: UITapGestureRecognizer) {
-        let location = sender.location(in: view)
+        let location = sender.location(in: boardView)
+        guard boardView.bounds.contains(location) else {
+            return
+        }
 
         if boardDelegate?.getPaletteState().mode == .addTriangularBlock {
             createBlockView(at: location)
@@ -34,11 +39,18 @@ class BoardViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        view.addSubview(boardView)
         loadPegs()
         loadBlocks()
     }
 
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        boardView.fit(in: view.bounds, containing: board.contentSize)
+    }
+
     func reloadBoard() {
+        view.setNeedsLayout()
         clearPegs()
         clearTriangularBlocks()
         loadPegs()
@@ -70,11 +82,11 @@ class BoardViewController: UIViewController {
     }
 
     private func willAddedPegBeWithinBounds(_ peg: PegModelable) -> Bool {
-        let minX = view.bounds.minX + peg.radius
-        let maxX = view.bounds.maxX - peg.radius
+        let minX = boardView.bounds.minX + peg.radius
+        let maxX = boardView.bounds.maxX - peg.radius
 
-        let minY = view.bounds.minY + peg.radius
-        let maxY = view.bounds.maxY - peg.radius
+        let minY = boardView.bounds.minY + peg.radius
+        let maxY = boardView.bounds.maxY - peg.radius
 
         return peg.center.xCartesian >= minX
             && peg.center.xCartesian <= maxX
@@ -139,11 +151,11 @@ class BoardViewController: UIViewController {
     }
 
     private func willAddedBlockBeWithinBounds(_ block: TriangularBlockModel) -> Bool {
-        let minX = view.bounds.minX + block.width / 2
-        let maxX = view.bounds.maxX - block.width / 2
+        let minX = boardView.bounds.minX + block.width / 2
+        let maxX = boardView.bounds.maxX - block.width / 2
 
-        let minY = view.bounds.minY + block.height / 2
-        let maxY = view.bounds.maxY - block.height / 2
+        let minY = boardView.bounds.minY + block.height / 2
+        let maxY = boardView.bounds.maxY - block.height / 2
 
         return block.centroid.xCartesian >= minX
             && block.centroid.xCartesian <= maxX
@@ -217,17 +229,17 @@ extension BoardViewController: PegRenderer {
 
     func render(peg: NormalPegModel) {
         let pegView = BluePegView(peg: peg, deletePegDelegate: self, updatePegDelegate: self, hasGestures: true)
-        view.addSubview(pegView)
+        boardView.addSubview(pegView)
     }
 
     func render(peg: PointPegModel) {
         let pegView = OrangePegView(peg: peg, deletePegDelegate: self, updatePegDelegate: self, hasGestures: true)
-        view.addSubview(pegView)
+        boardView.addSubview(pegView)
     }
 
     func render(peg: PowerUpPegModel) {
         let pegView = GreenPegView(peg: peg, deletePegDelegate: self, updatePegDelegate: self, hasGestures: true)
-        view.addSubview(pegView)
+        boardView.addSubview(pegView)
     }
 }
 
@@ -260,7 +272,7 @@ extension BoardViewController: BlockRenderer {
             updateTriangularBlockDelegate: self,
             hasGestures: true
         )
-        view.addSubview(blockView)
+        boardView.addSubview(blockView)
     }
 }
 

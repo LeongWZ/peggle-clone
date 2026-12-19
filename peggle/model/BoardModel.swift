@@ -15,6 +15,21 @@ struct BoardModel {
         normalPegs + pointPegs + powerUpPegs
     }
 
+    var contentSize: CGSize {
+        var size = CGSize.zero
+        for peg in allPegs {
+            size.width = max(size.width, peg.center.xCartesian + peg.radius)
+            size.height = max(size.height, peg.center.yCartesian + peg.radius)
+        }
+        for block in triangularBlocks {
+            size.width = max(size.width, block.firstPoint.xCartesian, block.secondPoint.xCartesian,
+                             block.thirdPoint.xCartesian)
+            size.height = max(size.height, block.firstPoint.yCartesian, block.secondPoint.yCartesian,
+                              block.thirdPoint.yCartesian)
+        }
+        return size
+    }
+
     /// Resets the board by removing all pegs.
     /// - Returns: A new `BoardModel` instance with no pegs.
     func reset() -> BoardModel {

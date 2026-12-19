@@ -28,6 +28,13 @@ class CannonView: UIImageView {
         addGestureRecognizer(panGestureRecognizer)
     }
 
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        let scale = max(0.01, superview?.transform.a ?? 1)
+        let horizontalPadding = max(0, (44 / scale - bounds.width) / 2)
+        let verticalPadding = max(0, (44 / scale - bounds.height) / 2)
+        return bounds.insetBy(dx: -horizontalPadding, dy: -verticalPadding).contains(point)
+    }
+
     @objc func handleCannonDrag(_ gestureRecognizer: UIPanGestureRecognizer) {
         let translation = gestureRecognizer.translation(in: superview)
 

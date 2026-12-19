@@ -1,17 +1,9 @@
 {
   "images" : [
     {
-      "filename" : "peg-grey-triangle@1x 1.png",
+      "filename" : "peg-grey-triangle.png",
       "idiom" : "universal",
       "scale" : "1x"
-    },
-    {
-      "idiom" : "universal",
-      "scale" : "2x"
-    },
-    {
-      "idiom" : "universal",
-      "scale" : "3x"
     }
   ],
   "info" : {

@@ -14,6 +14,11 @@ class LevelViewController: UIViewController {
     private var paletteState = PaletteState()
 
     private var boardViewController: BoardViewController?
+    private var usesCompactPalette: Bool?
+
+    @IBOutlet private var paletteStack: UIStackView!
+
+    @IBOutlet private var paletteHeight: NSLayoutConstraint!
 
     @IBOutlet private var levelDesignerView: UIView!
 
@@ -30,6 +35,39 @@ class LevelViewController: UIViewController {
     @IBOutlet private var deletePaletteButton: UIButton!
 
     @IBOutlet private var onDragSegmentedControl: UISegmentedControl!
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+
+        let compact = view.bounds.width < 760
+        guard usesCompactPalette != compact else {
+            return
+        }
+        usesCompactPalette = compact
+        paletteStack.axis = compact ? .vertical : .horizontal
+        paletteStack.alignment = compact ? .center : .fill
+        paletteStack.distribution = compact ? .fillEqually : .equalSpacing
+        paletteHeight.constant = compact ? 110 : 160
+
+        let paletteItems: [(UIButton, String, String)] = [
+            (orangePegPaletteButton, "peg-orange", "Orange peg"),
+            (bluePegPaletteButton, "peg-blue", "Blue peg"),
+            (greenPegPaletteButton, "peg-green", "Green peg"),
+            (triangularBlockPaletteButton, "peg-grey-triangle", "Triangle"),
+            (deletePaletteButton, "delete", "Delete object")
+        ]
+        for (button, asset, label) in paletteItems {
+            button.accessibilityLabel = label
+            guard var configuration = button.configuration else {
+                continue
+            }
+            let image = UIImage(named: asset)
+            configuration.image = compact
+                ? image?.scalePreservingAspectRatio(targetSize: CGSize(width: 32, height: 32))
+                : image
+            button.configuration = configuration
+        }
+    }
 
     @IBAction private func onOrangePegPaletteButtonPress(_ sender: UIButton) {
         if paletteState.mode == PaletteState.Mode.addPointPeg {
@@ -226,14 +264,14 @@ extension LevelViewController: LevelDesignerLoadLevelDelegate {
 
         // load view to get boundary width and height
         loadViewIfNeeded()
-        let boundaryWidth = boardViewController?.view.bounds.width ?? 0
-        let boundaryHeight = boardViewController?.view.bounds.height ?? 0
+        view.layoutIfNeeded()
+        let size = boardViewController?.defaultBoardSize ?? BoardViewport.standardSize
 
         currentLevel = levelQuery?.fetchByIdOrElseWithPreloadedLevels(
             levelId,
             emptyLevel,
-            boundaryWidth: boundaryWidth,
-            boundaryHeight: boundaryHeight) ?? emptyLevel
+            boundaryWidth: size.width,
+            boundaryHeight: size.height) ?? emptyLevel
 
         boardViewController?.reloadBoard()
     }

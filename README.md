@@ -1,4 +1,4 @@
-# README
+# Pinshot Foundry
 
 ## Glossary
 - [Introduction](#introduction)
@@ -10,11 +10,11 @@
 - [Physics Engine](#physics-engine)
 
 ## Introduction
-Peggle primarily follows the Apple-style Model-View-Controller (MVC) architecture. The Controller layer assumes the responsibility of the middleman between the Model and View layers.
+Pinshot Foundry is a physics arcade puzzle game and level builder for iPhone and iPad.
 
-Peggle uses Storyboard and UIKit frameworks for the View and Controller layers. Core Data is used for data persistence.
+The app follows a Model-View-Controller architecture and uses UIKit storyboards and Core Data.
 
-**This game is primarily designed to be played on iPads.**
+**Requires iOS or iPadOS 17.0 or later.** [Support](https://pinshot-foundry.askdomi.app/) · [Privacy Policy](https://pinshot-foundry.askdomi.app/privacy/)
 
 ![Main Screen Demo](docs/images/MainScreenDemo.png)
 
@@ -67,7 +67,7 @@ Peggle uses Storyboard and UIKit frameworks for the View and Controller layers. 
 ## Design Layout
 ![Architecture Diagram](docs/images/ArchitectureDiagram.svg)
 
-The architecture for Peggle consists of 4 layers:
+The architecture for Pinshot Foundry consists of 4 layers:
 1. Model layer
 - The model is an interface defining the data to be displayed or otherwise acted upon in the user interface.
 - The model layer also contains query and mutation protocols which define how data is to be fetched from the persistence layer to the controller layer and vice versa.
@@ -76,7 +76,7 @@ The architecture for Peggle consists of 4 layers:
 3. Controller layer
 - The controller acts upon the model and the view. It retrieves data from repositories (the model), and formats it for display in the view.
 4. Persistence layer
-- The persistence layer allows model data to persists its state by storing it outside the Peggle program.
+- The persistence layer saves model data locally between launches.
 - The persistence layer also contain implementations of query and mutation protocols defined by the model layer.
 
 ## Model layer
@@ -160,7 +160,7 @@ We will then use the *delegate pattern* to designate the `LevelViewController` a
 The `BoardViewController` will not hold any state of the board model. By using the delegate pattern, we ensure that there is only a single source of truth about the level. This approach helps to achieve data consistency and synchronization across the two controllers.
 
 ## Game Engine
-The Game Engine is a crucial component of the Peggle game and is responsible for managing the game state. It is part of the model layer in the Model-View-Controller (MVC) architecture.
+The Game Engine is a crucial component of Pinshot Foundry and is responsible for managing the game state. It is part of the model layer in the Model-View-Controller (MVC) architecture.
 
 ### Overview
 The `GameEngine` class is responsible for managing the game state.

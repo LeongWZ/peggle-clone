@@ -150,10 +150,10 @@ class PegView: UIImageView {
         var newYCartesian = initialCenter.y + translation.y
 
         newXCartesian = max(newXCartesian, pegRadius)
-        newXCartesian = min(newXCartesian, (superview?.frame.width ?? CGFloat(CGFLOAT_MAX)) - pegRadius)
+        newXCartesian = min(newXCartesian, (superview?.bounds.width ?? CGFloat(CGFLOAT_MAX)) - pegRadius)
 
         newYCartesian = max(newYCartesian, pegRadius)
-        newYCartesian = min(newYCartesian, (superview?.frame.height ?? CGFloat(CGFLOAT_MAX)) - pegRadius)
+        newYCartesian = min(newYCartesian, (superview?.bounds.height ?? CGFloat(CGFLOAT_MAX)) - pegRadius)
 
         return CGPoint(x: newXCartesian, y: newYCartesian)
     }

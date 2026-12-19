@@ -1,0 +1,51 @@
+:root {
+  color-scheme: dark;
+  background: #0b1e28;
+  color: #f2eee5;
+  font-family: system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 9vw, 6rem) 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  color: #ffda92;
+  font-weight: 650;
+}
+
+.brand img {
+  border-radius: 0.875rem;
+}
+
+h1 {
+  margin: 1.5rem 0 1rem;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  line-height: 1.1;
+}
+
+a {
+  color: #9debc3;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #46616a;
+}
