@@ -489,7 +489,7 @@
                                             <segue destination="ihi-hD-XXq" kind="embed" destinationCreationSelector="boardSegue:" id="eWR-kH-w55"/>
                                         </connections>
                                     </containerView>
-                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" alignment="center" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Os7-OK-JDr">
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Os7-OK-JDr">
                                         <rect key="frame" x="0.0" y="1052" width="1024" height="200"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gLh-Wk-ven">
@@ -505,29 +505,13 @@
                                                     <segue destination="nWQ-f2-Wry" kind="presentation" identifier="ShowPowerUpsFromGame" destinationCreationSelector="powerUpTableSegue:" id="8dk-mI-0R8"/>
                                                 </connections>
                                             </button>
-                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="xzP-gL-o4n">
-                                                <rect key="frame" x="684" y="45" width="340" height="110"/>
-                                                <subviews>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Dark Mode" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="evB-Pp-SOn">
-                                                        <rect key="frame" x="0.0" y="45" width="160" height="20"/>
-                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                        <nil key="textColor"/>
-                                                        <nil key="highlightedColor"/>
-                                                    </label>
-                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hbQ-ag-E4g">
-                                                        <rect key="frame" x="180" y="39.5" width="162" height="31"/>
-                                                        <connections>
-                                                            <action selector="onDarkModeSwitchChange:" destination="rfe-bL-SOI" eventType="valueChanged" id="eZH-CH-5db"/>
-                                                        </connections>
-                                                    </switch>
-                                                </subviews>
-                                            </stackView>
                                         </subviews>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="66" id="Snr-Jm-YiK"/>
+                                            <constraint firstItem="gLh-Wk-ven" firstAttribute="centerX" secondItem="Os7-OK-JDr" secondAttribute="centerX" id="fVN-t7-5cY"/>
+                                            <constraint firstItem="gLh-Wk-ven" firstAttribute="centerY" secondItem="Os7-OK-JDr" secondAttribute="centerY" id="tA6-cd-yJT"/>
                                         </constraints>
-                                        <edgeInsets key="layoutMargins" top="0.0" left="16" bottom="0.0" right="16"/>
-                                    </stackView>
+                                    </view>
                                 </subviews>
                                 <constraints>
                                     <constraint firstItem="P17-dn-a29" firstAttribute="top" secondItem="gDQ-Z0-z3u" secondAttribute="top" id="SNi-Rd-sp7"/>
@@ -553,7 +537,6 @@
                         </barButtonItem>
                     </navigationItem>
                     <connections>
-                        <outlet property="darkModeSwitch" destination="hbQ-ag-E4g" id="pCa-IR-aFA"/>
                         <outlet property="startButton" destination="gLh-Wk-ven" id="CpA-eC-PRR"/>
                     </connections>
                 </viewController>

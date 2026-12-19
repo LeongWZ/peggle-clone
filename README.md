@@ -58,8 +58,7 @@ The app follows a Model-View-Controller architecture and uses UIKit storyboards 
 3. Repeat Step 1 and 2 for the rest of the corners if needed
 
 ## Other features
-1. Dark Mode toggle on Main Menu
-- In addition to having the dark mode toggle in the game, player can conveniently toggle on/off dark mode on the main menu
+1. Dark Mode toggle on the main menu
 2. Ka-Boom Explosion animation
 ![Ka-Boom Explosion Demo](docs/images/KaBoomExplosionDemo.png)
 - When Ka-Boom power up is activated, green pegs will explode on collision with ball

@@ -10,6 +10,8 @@ final class ReleaseSmokeTests: XCTestCase {
         app.launch()
 
         XCTAssertTrue(app.staticTexts["Pinshot Foundry"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Dark Mode"].exists)
+        XCTAssertEqual(app.switches.count, 1)
         app.buttons["Privacy Policy"].tap()
         XCTAssertTrue(app.alerts["Privacy Policy"].exists)
         app.alerts.buttons["Done"].tap()
@@ -20,6 +22,8 @@ final class ReleaseSmokeTests: XCTestCase {
         XCTAssertTrue(returnShot.waitForExistence(timeout: 10))
         returnShot.tap()
         XCTAssertTrue(app.navigationBars["Game"].exists)
+        XCTAssertFalse(app.staticTexts["Dark Mode"].exists)
+        XCTAssertEqual(app.switches.count, 0)
         if UIDevice.current.userInterfaceIdiom == .phone {
             let board = app.otherElements["playfield"]
             XCTAssertTrue(board.exists)

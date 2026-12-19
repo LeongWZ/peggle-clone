@@ -7,7 +7,7 @@
 - Platform — iOS, iPhone and iPad
 - Bundle ID — `com.leongwz.pinshotfoundry`
 - Version — 1.0
-- Build — 3
+- Build — 4
 - Primary language — English
 - SKU — `pinshot-foundry`
 - Support URL — https://pinshot-foundry.askdomi.app/

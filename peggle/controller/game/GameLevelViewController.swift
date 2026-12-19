@@ -8,8 +8,6 @@ class GameLevelViewController: UIViewController {
 
     @IBOutlet private var startButton: UIButton!
 
-    @IBOutlet private var darkModeSwitch: UISwitch!
-
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -19,9 +17,6 @@ class GameLevelViewController: UIViewController {
             selector: #selector(appWillResignActive),
             name: UIApplication.willResignActiveNotification, object: nil
         )
-
-        darkModeSwitch.isOn = ThemeManager.getInstance()
-            .hasTheme(DarkTheme.getInstance())
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -44,16 +39,6 @@ class GameLevelViewController: UIViewController {
         let gameBoardViewController = GameBoardViewController(coder: coder)
         gameManager = gameBoardViewController
         return gameBoardViewController
-    }
-
-    @IBAction private func onDarkModeSwitchChange(_ sender: UISwitch) {
-        let themeManager = ThemeManager.getInstance()
-
-        if sender.isOn {
-            themeManager.activate(theme: DarkTheme.getInstance(), window: view.window)
-        } else {
-            themeManager.activate(theme: LightTheme.getInstance(), window: view.window)
-        }
     }
 
     @IBSegueAction func pauseMenuSegue(_ coder: NSCoder) -> GamePauseMenuViewController? {
